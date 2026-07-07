@@ -1,0 +1,10 @@
+Sube aquí tus PDF con los nombres registrados en js/datos.js:
+  tarea-01.pdf  Vectores & Shapes
+  tarea-02.pdf  Ubicación Espacial
+  tarea-03.pdf  Pipelines
+  tarea-04.pdf  Intervalos de Pisos Altitudinales
+  tarea-05.pdf  Autocorrelación
+  tarea-06.pdf  Submisión Paper V1
+  tarea-07.pdf  Autocorrelación (I de Moran)
+  foro-01.pdf   Título de Artículo Elegido
+Cada PDF activa automáticamente "Vista previa" y "Descargar".

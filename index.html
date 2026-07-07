@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio EST334 · Estadística Espacial — Yamiled</title>
+  <meta name="description" content="Portafolio del curso EST334 Estadística Espacial: tareas, prácticas y proyectos con datos georreferenciados." />
+  <meta name="author" content="Yamiled" />
+  <meta property="og:title" content="Portafolio · Estadística Espacial — Yamiled" />
+  <meta property="og:description" content="Tareas y proyectos del curso EST334 con R, Python y SIG." />
+  <meta property="og:type" content="website" />
+
+  <!-- Ícono de la pestaña (pin cartográfico en SVG embebido) -->
+  <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c-6 0-10.5 4.6-10.5 10.4C5.5 20 16 30 16 30s10.5-10 10.5-17.6C26.5 6.6 22 2 16 2z' fill='%23E8B84B'/%3E%3Ccircle cx='16' cy='12.5' r='4.2' fill='%230E1526'/%3E%3C/svg%3E" />
+
+  <!-- Tipografías: Archivo (títulos) · Instrument Sans (texto) · IBM Plex Mono (códigos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/estilo.css" />
+
+  <!-- Aplica el tema guardado antes de pintar la página (evita el parpadeo) -->
+  <script>
+    if (localStorage.getItem("yp-tema") === "claro") {
+      document.documentElement.setAttribute("data-tema", "claro");
+    }
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#tareas">Saltar a las tareas</a>
+
+  <!-- ══════════════ BARRA DE NAVEGACIÓN ══════════════ -->
+  <header class="nav">
+    <div class="contenedor nav-int">
+      <a class="marca" href="#inicio">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2c-6 0-10.5 4.6-10.5 10.4C5.5 20 16 30 16 30s10.5-10 10.5-17.6C26.5 6.6 22 2 16 2z" fill="var(--sol)"/>
+          <circle cx="16" cy="12.5" r="4.2" fill="var(--noche)"/>
+        </svg>
+        Est. Espacial
+        <span class="curso" data-campo="periodo">2026-I</span>
+      </a>
+
+      <button id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-enlaces">☰</button>
+
+      <nav class="nav-enlaces" id="nav-enlaces" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#tareas">Tareas</a>
+        <a href="#contacto">Contacto</a>
+        <a id="enlace-github" href="https://github.com/Yami74" target="_blank" rel="noopener">⎋ GitHub</a>
+      </nav>
+
+      <button id="btn-tema" aria-label="Cambiar tema">☀</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero" id="inicio">
+      <!-- Fondo: isolíneas topográficas (curvas de nivel) animadas -->
+      <svg class="hero-fondo" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="var(--linea)" stroke-width="1.1">
+          <path class="iso" stroke-dasharray="7 9" d="M-40,520 C160,430 240,560 470,470 C700,380 760,530 1010,430 C1130,382 1210,420 1260,400"/>
+          <path class="iso" stroke-dasharray="7 9" style="animation-duration:34s" d="M-40,440 C180,340 320,470 540,380 C760,290 850,440 1080,340 C1170,300 1230,330 1260,320"/>
+          <path class="iso" stroke-dasharray="7 9" style="animation-duration:42s" d="M-40,360 C200,260 380,380 600,290 C820,200 930,340 1140,250 C1200,225 1240,240 1260,235"/>
+          <path d="M-40,280 C230,190 440,290 660,210 C880,130 1010,250 1260,160"/>
+          <path d="M-40,200 C260,120 500,210 720,140 C940,70 1090,170 1260,95"/>
+          <!-- Cotas de elevación sobre las curvas, como en una carta real -->
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--tenue)" opacity=".8">
+          <text x="905" y="452">3 812</text>
+          <text x="700" y="288">3 950</text>
+          <text x="1040" y="168">4 100</text>
+        </g>
+        <g fill="var(--sol)">
+          <circle cx="915" cy="120" r="3.5"/>
+          <circle cx="760" cy="330" r="3"/>
+        </g>
+        <g fill="var(--lago)">
+          <circle cx="1055" cy="255" r="3"/>
+          <circle cx="640" cy="470" r="2.6"/>
+        </g>
+      </svg>
+
+      <div class="contenedor hero-int">
+        <span class="chip-curso"><span class="punto"></span><span data-campo="curso">EST334 · Estadística Espacial</span> · <span data-campo="periodo">2026-I</span></span>
+        <h1>Estadística <span class="acento">Espacial</span></h1>
+        <p class="baj">
+          Portafolio de <strong data-campo="nombreCompleto">Yamiled</strong> —
+          tareas, análisis y proyectos del curso: datos georreferenciados,
+          SIG, procesos espaciales y visualización con <strong>R</strong> y <strong>Python</strong>.
+        </p>
+        <div class="botones">
+          <a class="btn btn-sol" href="#tareas">Explorar tareas ↓</a>
+          <a class="btn btn-borde" href="#sobre-mi">Sobre mí</a>
+        </div>
+      </div>
+
+      <!-- Leyenda de indicadores (se calculan solos en app.js) -->
+      <div class="leyenda">
+        <div class="contenedor leyenda-int">
+          <div class="dato"><div class="cifra" id="dato-total">0</div><div class="rotulo">Trabajos</div></div>
+          <div class="dato"><div class="cifra" id="dato-tareas">0</div><div class="rotulo">Tareas</div></div>
+          <div class="dato"><div class="cifra" id="dato-foros">0</div><div class="rotulo">Foros</div></div>
+          <div class="dato"><div class="cifra mono" id="dato-fecha">—</div><div class="rotulo">Última actualización</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SOBRE MÍ ══════════════ -->
+    <section class="seccion" id="sobre-mi">
+      <div class="contenedor">
+        <p class="hoja">Hoja 01 — Sobre mí</p>
+        <h2>Quién está detrás del mapa</h2>
+
+        <div class="sobre">
+          <figure class="marco-foto aparece">
+            <span class="esq" aria-hidden="true"></span>
+            <img id="foto-perfil" src="img/foto.jpg" alt="Foto de perfil" loading="lazy" />
+            <figcaption class="pie-foto">[ IMG/FOTO.JPG · 4:5 ]</figcaption>
+          </figure>
+
+          <div class="ficha aparece">
+            <h3 data-campo="nombreCompleto">Yamiled</h3>
+            <p class="rol" data-campo="rol">Estudiante de Estadística e Informática</p>
+            <dl class="ficha-datos">
+              <div><dt>Carrera</dt><dd data-campo="carrera">—</dd></div>
+              <div><dt>Universidad</dt><dd data-campo="universidad">—</dd></div>
+              <div><dt>Ciudad</dt><dd data-campo="ciudad">—</dd></div>
+              <div><dt>Semestre</dt><dd data-campo="semestre">—</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ TAREAS ══════════════ -->
+    <section class="seccion" id="tareas" style="padding-top:0">
+      <div class="contenedor">
+        <p class="hoja">Hoja 02 — Trabajos</p>
+        <h2>Tareas del curso</h2>
+        <p class="intro">Cada trabajo incluye vista previa del documento, descarga directa o enlace a su versión interactiva.</p>
+
+        <!-- Buscador y filtros -->
+        <div class="panel-filtros" role="search">
+          <div class="caja-buscar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input id="buscador" type="search" placeholder="Buscar por título, etiqueta o código…" aria-label="Buscar tareas" />
+          </div>
+          <div class="chips" id="chips-unidad" aria-label="Filtrar por unidad"></div>
+          <div class="chips" id="chips-tipo" aria-label="Filtrar por tipo"></div>
+          <div class="chips" id="chips-estado" aria-label="Filtrar por estado">
+            <button class="chip" data-estado="todos" aria-pressed="true">Todos</button>
+            <button class="chip" data-estado="completada" aria-pressed="false">Completadas</button>
+            <button class="chip" data-estado="en progreso" aria-pressed="false">En progreso</button>
+          </div>
+          <span class="cuenta" id="cuenta" aria-live="polite"></span>
+        </div>
+
+        <!-- Aquí app.js dibuja los grupos por unidad -->
+        <div id="lista-tareas"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ CONTACTO ══════════════ -->
+    <section class="seccion" id="contacto" style="padding-top:0">
+      <div class="contenedor">
+        <p class="hoja">Hoja 03 — Contacto</p>
+        <h2>¿Conversamos?</h2>
+
+        <div class="contacto-caja aparece">
+          <a class="tarjeta-contacto" id="contacto-email" href="mailto:">
+            <span class="icono" aria-hidden="true">✉</span>
+            <span><small>Email</small><span id="contacto-email-texto">—</span></span>
+          </a>
+          <a class="tarjeta-contacto" id="contacto-github" href="#" target="_blank" rel="noopener">
+            <span class="icono" aria-hidden="true">⎋</span>
+            <span><small>GitHub</small><span id="contacto-github-texto">—</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ PIE DE PÁGINA ══════════════ -->
+  <footer class="pie">
+    <div class="contenedor pie-int">
+      <span>© <span id="anio">2026</span> · <span data-campo="nombreCompleto">Yamiled</span> · Portafolio <span data-campo="curso">EST334</span></span>
+      <span>[ LAT -15.840 · LON -70.021 · EPSG:4326 ]</span>
+    </div>
+  </footer>
+
+  <!-- ══════════════ MODAL DE VISTA PREVIA ══════════════ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caja">
+      <div class="modal-cab">
+        <span class="tipo" id="modal-tipo">[ DOCUMENTO ]</span>
+        <strong id="modal-titulo">Vista previa</strong>
+        <button id="modal-cerrar" aria-label="Cerrar vista previa">✕</button>
+      </div>
+      <div class="modal-cuerpo">
+        <iframe id="modal-marco" src="about:blank" title="Vista previa del documento" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Datos (edítalos en js/datos.js) y motor de la página -->
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

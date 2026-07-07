@@ -1,0 +1,2 @@
+Sube tu foto como  foto.jpg  (formato vertical 4:5 recomendado).
+Si no hay foto, la página muestra tu inicial automáticamente.

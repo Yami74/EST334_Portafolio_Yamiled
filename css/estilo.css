@@ -1,0 +1,570 @@
+/* ============================================================
+   PORTAFOLIO · ESTADÍSTICA ESPACIAL — Hoja de estilos
+   Identidad: "carta topográfica nocturna del Altiplano"
+   Tipografías: Archivo (títulos) · Instrument Sans (texto)
+                IBM Plex Mono (códigos, fechas, coordenadas)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. VARIABLES DE TEMA
+   ------------------------------------------------------------ */
+:root{
+  /* Tema oscuro (por defecto): noche altiplánica */
+  --noche:   #0E1526;   /* fondo general              */
+  --carta:   #141E36;   /* superficies / tarjetas     */
+  --carta2:  #1A2542;   /* superficie elevada (hover) */
+  --linea:   #26334F;   /* bordes e isolíneas         */
+  --tinta:   #E9EEF9;   /* texto principal            */
+  --tenue:   #96A3BF;   /* texto secundario           */
+  --sol:     #E8B84B;   /* acento primario (oro)      */
+  --sol-osc: #B98C25;
+  --lago:    #5FB2E6;   /* acento secundario (lago)   */
+  --ichu:    #58C99B;   /* estado: completada         */
+  --teja:    #E8705E;   /* video / pendiente          */
+  --sombra:  0 18px 40px rgba(3,8,20,.45);
+  --radio:   14px;
+}
+
+/* Tema claro: papel de carta topográfica */
+[data-tema="claro"]{
+  --noche:   #F4F1E8;
+  --carta:   #FFFFFF;
+  --carta2:  #FBF9F2;
+  --linea:   #DCD5C3;
+  --tinta:   #1C2333;
+  --tenue:   #5D6678;
+  --sol:     #B9860F;
+  --sol-osc: #8F6608;
+  --lago:    #1F6FAE;
+  --ichu:    #1E8A63;
+  --teja:    #C24A38;
+  --sombra:  0 14px 32px rgba(60,52,20,.12);
+}
+
+/* ------------------------------------------------------------
+   2. BASE Y RESET LIGERO
+   ------------------------------------------------------------ */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--noche);
+  color:var(--tinta);
+  font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size:16.5px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  transition:background .35s ease, color .35s ease;
+}
+img{ max-width:100%; display:block; }
+a{ color:var(--lago); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+h1,h2,h3{
+  font-family:"Archivo", system-ui, sans-serif;
+  line-height:1.12;
+  margin:0 0 .5rem;
+  letter-spacing:-.015em;
+}
+
+/* Enlace para saltar al contenido (accesibilidad con teclado) */
+.saltar{
+  position:absolute; left:-999px; top:0;
+  background:var(--sol); color:#20180A; font-weight:700;
+  padding:.6rem 1rem; border-radius:0 0 10px 0; z-index:200;
+}
+.saltar:focus{ left:0; }
+
+/* Foco visible en todo el sitio */
+:focus-visible{
+  outline:2px solid var(--sol);
+  outline-offset:2px;
+  border-radius:4px;
+}
+
+.contenedor{ width:min(1120px, 92vw); margin-inline:auto; }
+
+/* Rótulo tipo "hoja cartográfica" que abre cada sección */
+.hoja{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:.72rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--sol);
+  display:flex; align-items:center; gap:.9rem;
+  margin-bottom:1rem;
+}
+.hoja::after{
+  content:""; height:1px; flex:1 0 3rem;
+  background:linear-gradient(90deg, var(--linea), transparent);
+}
+
+/* ------------------------------------------------------------
+   3. BARRA DE NAVEGACIÓN
+   ------------------------------------------------------------ */
+.nav{
+  position:fixed; inset:0 0 auto 0; z-index:100;
+  backdrop-filter:blur(14px);
+  background:color-mix(in srgb, var(--noche) 82%, transparent);
+  border-bottom:1px solid var(--linea);
+}
+.nav-int{
+  display:flex; align-items:center; gap:1.2rem;
+  height:64px;
+}
+.marca{
+  display:flex; align-items:center; gap:.6rem;
+  font-family:"Archivo"; font-weight:800; font-size:1.02rem;
+  color:var(--tinta); letter-spacing:-.01em;
+}
+.marca:hover{ text-decoration:none; }
+.marca svg{ flex:none; }
+.marca .curso{
+  font-family:"IBM Plex Mono", monospace; font-weight:500;
+  font-size:.66rem; letter-spacing:.18em; color:var(--tenue);
+}
+.nav-enlaces{
+  display:flex; align-items:center; gap:.2rem;
+  margin-left:auto;
+}
+.nav-enlaces a{
+  color:var(--tenue); font-weight:600; font-size:.92rem;
+  padding:.45rem .8rem; border-radius:9px;
+}
+.nav-enlaces a:hover{
+  color:var(--tinta); background:var(--carta2); text-decoration:none;
+}
+#btn-tema{
+  margin-left:.4rem;
+  background:var(--carta); border:1px solid var(--linea);
+  color:var(--tinta); border-radius:9px;
+  width:38px; height:38px; cursor:pointer;
+  display:grid; place-items:center; font-size:1rem;
+}
+#btn-tema:hover{ border-color:var(--sol); }
+
+/* Botón hamburguesa (solo móvil) */
+#btn-menu{
+  display:none; margin-left:auto;
+  background:var(--carta); border:1px solid var(--linea);
+  color:var(--tinta); border-radius:9px;
+  width:38px; height:38px; cursor:pointer; font-size:1.1rem;
+}
+
+/* ------------------------------------------------------------
+   4. HERO CON ISOLÍNEAS TOPOGRÁFICAS
+   ------------------------------------------------------------ */
+.hero{
+  position:relative;
+  padding:9.5rem 0 0;
+  overflow:hidden;
+  border-bottom:1px solid var(--linea);
+}
+.hero-fondo{
+  position:absolute; inset:0; z-index:0;
+  opacity:.55; pointer-events:none;
+}
+[data-tema="claro"] .hero-fondo{ opacity:.5; }
+.hero-int{ position:relative; z-index:1; }
+
+.chip-curso{
+  display:inline-flex; align-items:center; gap:.55rem;
+  font-family:"IBM Plex Mono", monospace;
+  font-size:.72rem; letter-spacing:.22em;
+  color:var(--tinta);
+  border:1px solid var(--linea);
+  background:color-mix(in srgb, var(--carta) 70%, transparent);
+  padding:.42rem .9rem; border-radius:999px;
+  margin-bottom:1.4rem;
+}
+.chip-curso .punto{
+  width:8px; height:8px; border-radius:50%;
+  background:var(--ichu);
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--ichu) 25%, transparent);
+}
+
+.hero h1{
+  font-size:clamp(2.7rem, 7vw, 4.9rem);
+  font-weight:800;
+  letter-spacing:-.03em;
+  max-width:13ch;
+}
+.hero h1 .acento{ color:var(--sol); }
+.hero .baj{
+  color:var(--tenue); font-size:1.12rem;
+  max-width:56ch; margin:.9rem 0 1.8rem;
+}
+.hero .baj strong{ color:var(--tinta); font-weight:600; }
+
+.botones{ display:flex; flex-wrap:wrap; gap:.8rem; }
+.btn{
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-weight:700; font-size:.95rem;
+  padding:.72rem 1.35rem; border-radius:11px;
+  border:1px solid transparent; cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{ text-decoration:none; transform:translateY(-2px); }
+.btn-sol{
+  background:var(--sol); color:#231A07;
+  box-shadow:0 10px 24px color-mix(in srgb, var(--sol) 28%, transparent);
+}
+.btn-borde{
+  background:transparent; color:var(--tinta);
+  border-color:var(--linea);
+}
+.btn-borde:hover{ border-color:var(--sol); }
+
+/* Franja de indicadores: leyenda de mapa al pie del hero */
+.leyenda{
+  margin-top:3.2rem;
+  border-top:1px solid var(--linea);
+  background:color-mix(in srgb, var(--carta) 55%, transparent);
+}
+.leyenda-int{
+  display:grid; grid-template-columns:repeat(4,1fr);
+}
+.dato{
+  padding:1.15rem 1.2rem;
+  border-left:1px solid var(--linea);
+}
+.dato:first-child{ border-left:none; padding-left:0; }
+.dato .cifra{
+  font-family:"Archivo"; font-weight:800;
+  font-size:1.7rem; color:var(--sol); line-height:1.1;
+}
+.dato .cifra.mono{ font-family:"IBM Plex Mono", monospace; font-weight:600; font-size:1.25rem; padding-top:.35rem; }
+.dato .rotulo{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:.66rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--tenue); margin-top:.15rem;
+}
+
+/* ------------------------------------------------------------
+   5. SECCIONES GENERALES
+   ------------------------------------------------------------ */
+.seccion{ padding:5.2rem 0; }
+.seccion h2{
+  font-size:clamp(1.7rem, 3.4vw, 2.4rem);
+  font-weight:800; letter-spacing:-.02em;
+}
+.seccion .intro{ color:var(--tenue); max-width:60ch; margin-top:.2rem; }
+
+/* ------------------------------------------------------------
+   6. SOBRE MÍ
+   ------------------------------------------------------------ */
+.sobre{
+  display:grid; grid-template-columns:340px 1fr;
+  gap:3rem; align-items:center; margin-top:2rem;
+}
+/* Marco de la foto con esquinas de plano cartográfico */
+.marco-foto{
+  position:relative; padding:14px;
+}
+.marco-foto::before, .marco-foto::after,
+.marco-foto .esq::before, .marco-foto .esq::after{
+  content:""; position:absolute; width:26px; height:26px;
+  border:2px solid var(--sol);
+}
+.marco-foto::before{ top:0; left:0; border-right:none; border-bottom:none; }
+.marco-foto::after{ top:0; right:0; border-left:none; border-bottom:none; }
+.marco-foto .esq::before{ bottom:0; left:0; border-right:none; border-top:none; }
+.marco-foto .esq::after{ bottom:0; right:0; border-left:none; border-top:none; }
+.marco-foto img, .marco-foto .foto-alt{
+  width:100%; aspect-ratio:4/4.6; object-fit:cover;
+  border-radius:10px; border:1px solid var(--linea);
+}
+/* Avatar alternativo si aún no subes tu foto (inicial sobre malla) */
+.foto-alt{
+  display:grid; place-items:center;
+  background:
+    linear-gradient(color-mix(in srgb, var(--carta) 88%, transparent),
+                    color-mix(in srgb, var(--carta) 88%, transparent)),
+    repeating-linear-gradient(0deg, var(--linea) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, var(--linea) 0 1px, transparent 1px 28px);
+  background-color:var(--carta);
+  font-family:"Archivo"; font-weight:800; font-size:5rem; color:var(--sol);
+}
+.pie-foto{
+  font-family:"IBM Plex Mono", monospace; font-size:.68rem;
+  letter-spacing:.16em; color:var(--tenue);
+  text-align:center; margin-top:.7rem;
+}
+
+.ficha h3{ font-size:1.6rem; font-weight:800; }
+.ficha .rol{ color:var(--tenue); margin:0 0 1.4rem; }
+.ficha-datos{
+  display:grid; grid-template-columns:1fr 1fr; gap:.9rem 1.6rem;
+  margin:0; padding:0;
+}
+.ficha-datos > div{
+  border-left:2px solid var(--linea);
+  padding-left:.9rem;
+}
+.ficha-datos dt{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:.64rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--tenue);
+}
+.ficha-datos dd{ margin:.15rem 0 0; font-weight:600; }
+
+/* ------------------------------------------------------------
+   7. TAREAS · FILTROS
+   ------------------------------------------------------------ */
+.panel-filtros{
+  margin:2rem 0 1rem;
+  background:var(--carta);
+  border:1px solid var(--linea);
+  border-radius:var(--radio);
+  padding:1.1rem 1.2rem;
+  display:flex; flex-wrap:wrap; align-items:center; gap:.9rem;
+}
+.caja-buscar{
+  flex:1 1 240px; position:relative;
+}
+.caja-buscar input{
+  width:100%; padding:.65rem 1rem .65rem 2.5rem;
+  background:var(--noche); color:var(--tinta);
+  border:1px solid var(--linea); border-radius:10px;
+  font:inherit; font-size:.95rem;
+}
+.caja-buscar input::placeholder{ color:var(--tenue); }
+.caja-buscar svg{
+  position:absolute; left:.85rem; top:50%; translate:0 -50%;
+  color:var(--tenue);
+}
+.chips{ display:flex; flex-wrap:wrap; gap:.45rem; }
+.chip{
+  font:600 .82rem/1 "Instrument Sans", sans-serif;
+  color:var(--tenue);
+  background:transparent; border:1px solid var(--linea);
+  border-radius:999px; padding:.5rem .95rem; cursor:pointer;
+  transition:all .15s ease;
+}
+.chip:hover{ color:var(--tinta); border-color:var(--sol); }
+.chip[aria-pressed="true"]{
+  background:var(--sol); border-color:var(--sol);
+  color:#231A07;
+}
+.cuenta{
+  font-family:"IBM Plex Mono", monospace; font-size:.7rem;
+  letter-spacing:.14em; color:var(--tenue); margin-left:auto;
+}
+
+/* ------------------------------------------------------------
+   8. TAREAS · GRUPOS POR UNIDAD Y TARJETAS
+   ------------------------------------------------------------ */
+.grupo-unidad{ position:relative; margin-top:3rem; }
+.grupo-unidad .romano{
+  position:absolute; top:-1.6rem; right:0;
+  font-family:"Archivo"; font-weight:800;
+  font-size:clamp(4rem, 9vw, 6.5rem);
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--linea);
+  pointer-events:none; user-select:none; line-height:1;
+}
+.grupo-unidad h3{
+  font-size:1.25rem; font-weight:800;
+  display:flex; align-items:baseline; gap:.8rem;
+}
+.grupo-unidad h3 .codigo{
+  font-family:"IBM Plex Mono", monospace; font-weight:500;
+  font-size:.7rem; letter-spacing:.22em; color:var(--sol);
+}
+.rejilla{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr));
+  gap:1.15rem; margin-top:1.1rem;
+}
+
+.tarjeta{
+  position:relative;
+  background:var(--carta);
+  border:1px solid var(--linea);
+  border-radius:var(--radio);
+  padding:1.25rem 1.25rem 1.15rem 1.45rem;
+  display:flex; flex-direction:column; gap:.55rem;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  overflow:hidden;
+}
+.tarjeta:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--sombra);
+  border-color:color-mix(in srgb, var(--sol) 55%, var(--linea));
+}
+/* Lomo de color según la unidad */
+.tarjeta::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
+  background:var(--lomo, var(--sol));
+}
+.tarjeta .cab{
+  display:flex; align-items:center; gap:.6rem;
+  font-family:"IBM Plex Mono", monospace;
+  font-size:.68rem; letter-spacing:.18em; color:var(--tenue);
+}
+.tarjeta .cab .id{ color:var(--sol); }
+.insignia{
+  margin-left:auto;
+  font:600 .64rem/1 "IBM Plex Mono", monospace; letter-spacing:.12em;
+  padding:.3rem .55rem; border-radius:6px;
+}
+.insignia.ok{   color:var(--ichu); background:color-mix(in srgb, var(--ichu) 14%, transparent); }
+.insignia.prog{ color:var(--sol);  background:color-mix(in srgb, var(--sol) 14%, transparent); }
+.insignia.video{color:var(--teja); background:color-mix(in srgb, var(--teja) 14%, transparent); }
+.tarjeta h4{
+  margin:0; font-family:"Archivo"; font-weight:700;
+  font-size:1.12rem; letter-spacing:-.01em;
+}
+.tarjeta .desc{ color:var(--tenue); font-size:.93rem; margin:0; flex:1; }
+.etiquetas{ display:flex; flex-wrap:wrap; gap:.35rem; }
+.etiqueta{
+  font:500 .72rem/1 "IBM Plex Mono", monospace;
+  color:var(--lago);
+  background:color-mix(in srgb, var(--lago) 12%, transparent);
+  padding:.3rem .55rem; border-radius:6px;
+}
+.tarjeta .pie{
+  display:flex; align-items:center; gap:.55rem;
+  border-top:1px dashed var(--linea);
+  padding-top:.8rem; margin-top:.3rem;
+  font-family:"IBM Plex Mono", monospace; font-size:.72rem; color:var(--tenue);
+}
+.acciones{ display:flex; flex-wrap:wrap; gap:.5rem; margin-left:auto; }
+.mini{
+  display:inline-flex; align-items:center; gap:.35rem;
+  font:600 .8rem/1 "Instrument Sans", sans-serif;
+  color:var(--tinta);
+  background:var(--noche);
+  border:1px solid var(--linea); border-radius:8px;
+  padding:.5rem .75rem; cursor:pointer;
+}
+.mini:hover{ border-color:var(--sol); text-decoration:none; }
+.mini.principal{ background:var(--sol); color:#231A07; border-color:var(--sol); }
+.mini.principal:hover{ filter:brightness(1.06); }
+
+/* Estado sin resultados */
+.vacio{
+  border:1px dashed var(--linea); border-radius:var(--radio);
+  padding:2.6rem 1rem; text-align:center; color:var(--tenue);
+  margin-top:2rem;
+}
+.vacio .grande{ font-size:1.6rem; display:block; margin-bottom:.4rem; }
+
+/* ------------------------------------------------------------
+   9. CONTACTO Y PIE
+   ------------------------------------------------------------ */
+.contacto-caja{
+  margin-top:2rem;
+  background:var(--carta); border:1px solid var(--linea);
+  border-radius:var(--radio);
+  padding:2.2rem; display:flex; flex-wrap:wrap; gap:1rem;
+  align-items:center; justify-content:center;
+}
+.tarjeta-contacto{
+  display:flex; align-items:center; gap:.9rem;
+  border:1px solid var(--linea); border-radius:12px;
+  padding:1rem 1.4rem; min-width:260px;
+  color:var(--tinta); background:var(--noche);
+}
+.tarjeta-contacto:hover{ border-color:var(--sol); text-decoration:none; }
+.tarjeta-contacto .icono{
+  width:40px; height:40px; border-radius:10px;
+  display:grid; place-items:center;
+  background:color-mix(in srgb, var(--sol) 15%, transparent);
+  color:var(--sol); font-size:1.1rem;
+}
+.tarjeta-contacto small{
+  display:block; font-family:"IBM Plex Mono", monospace;
+  font-size:.62rem; letter-spacing:.18em; color:var(--tenue);
+  text-transform:uppercase;
+}
+.tarjeta-contacto span{ font-weight:600; font-size:.95rem; }
+
+.pie{
+  border-top:1px solid var(--linea);
+  padding:1.6rem 0 2rem;
+}
+.pie-int{
+  display:flex; flex-wrap:wrap; gap:.6rem;
+  align-items:center; justify-content:space-between;
+  font-family:"IBM Plex Mono", monospace;
+  font-size:.72rem; color:var(--tenue); letter-spacing:.08em;
+}
+
+/* ------------------------------------------------------------
+   10. MODAL (vista previa de PDF y video)
+   ------------------------------------------------------------ */
+.modal{
+  position:fixed; inset:0; z-index:150;
+  display:none; place-items:center;
+  background:rgba(4,8,18,.72); backdrop-filter:blur(6px);
+  padding:4vh 3vw;
+}
+.modal.abierto{ display:grid; }
+.modal-caja{
+  width:min(980px, 100%); height:min(84vh, 100%);
+  background:var(--carta); border:1px solid var(--linea);
+  border-radius:var(--radio); overflow:hidden;
+  display:flex; flex-direction:column;
+  box-shadow:var(--sombra);
+}
+.modal-cab{
+  display:flex; align-items:center; gap:.8rem;
+  padding:.8rem 1.1rem; border-bottom:1px solid var(--linea);
+}
+.modal-cab strong{ font-family:"Archivo"; font-size:.98rem; }
+.modal-cab .tipo{
+  font-family:"IBM Plex Mono", monospace; font-size:.64rem;
+  letter-spacing:.2em; color:var(--sol);
+}
+.modal-cab button{
+  margin-left:auto; background:var(--noche);
+  border:1px solid var(--linea); color:var(--tinta);
+  border-radius:8px; width:34px; height:34px; cursor:pointer; font-size:1rem;
+}
+.modal-cab button:hover{ border-color:var(--teja); color:var(--teja); }
+.modal-cuerpo{ flex:1; background:#000; }
+.modal-cuerpo iframe{ width:100%; height:100%; border:0; display:block; }
+
+/* ------------------------------------------------------------
+   11. ANIMACIONES DE APARICIÓN
+   ------------------------------------------------------------ */
+.aparece{ opacity:0; translate:0 22px; transition:opacity .6s ease, translate .6s ease; }
+.aparece.visible{ opacity:1; translate:0 0; }
+
+/* Isolíneas del hero: trazo que "respira" lentamente */
+.iso{ animation:isolinea 26s linear infinite; }
+@keyframes isolinea{
+  from{ stroke-dashoffset:0; }
+  to{ stroke-dashoffset:-600; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .aparece{ opacity:1; translate:0 0; }
+}
+
+/* ------------------------------------------------------------
+   12. RESPONSIVE
+   ------------------------------------------------------------ */
+@media (max-width: 900px){
+  .sobre{ grid-template-columns:1fr; gap:2rem; }
+  .marco-foto{ max-width:340px; margin-inline:auto; }
+  .leyenda-int{ grid-template-columns:1fr 1fr; }
+  .dato{ border-left:none; padding-left:0; }
+}
+@media (max-width: 760px){
+  #btn-menu{ display:block; }
+  .nav-enlaces{
+    position:fixed; top:64px; right:0; left:0;
+    flex-direction:column; align-items:stretch;
+    background:var(--noche);
+    border-bottom:1px solid var(--linea);
+    padding:.8rem 4vw 1.1rem;
+    display:none;
+  }
+  .nav-enlaces.abierto{ display:flex; }
+  .nav-enlaces a{ padding:.8rem .6rem; }
+  #btn-tema{ position:absolute; right:calc(4vw + 48px); top:13px; }
+  .hero{ padding-top:7.5rem; }
+  .cuenta{ margin-left:0; width:100%; }
+  .ficha-datos{ grid-template-columns:1fr; }
+}
